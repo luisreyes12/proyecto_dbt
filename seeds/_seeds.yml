@@ -1,0 +1,10 @@
+version: 2
+
+seeds:
+  - name: tmdb_generos
+    description: "Catálogo de géneros de películas de TMDb (ids oficiales, nombres en español). El conector de Airbyte no trae esta lista."
+    columns:
+      - name: genero_id
+        description: "Id del género en TMDb."
+      - name: nombre_genero
+        description: "Nombre del género en español."

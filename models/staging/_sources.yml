@@ -1,0 +1,30 @@
+version: 2
+
+sources:
+  - name: tmdb
+    description: "Datos de The Movie Database (TMDb) cargados por Airbyte (conector TMDb 1.1.65)."
+    database: airbyte_curso
+    schema: main
+    loaded_at_field: _airbyte_extracted_at
+    tables:
+      - name: tmdb_movies_details
+        description: "Detalle de una película (movie_id configurado en el source). Full Refresh | Overwrite."
+      - name: tmdb_movies_popular
+        description: "Páginas de películas populares; cada fila trae un array JSON `results`. Full Refresh | Append."
+      - name: tmdb_movies_now_playing
+        description: "Páginas de películas en cartelera; array JSON `results`. Full Refresh | Append."
+      - name: tmdb_trending
+        description: "Tendencias del día (/trending/all/day): mezcla películas, series y personas. Full Refresh | Append."
+      - name: tmdb_search_movies
+        description: "Resultados de búsqueda del query configurado en el source. Full Refresh | Append."
+
+  - name: coingecko
+    description: "Datos de mercado de CoinGecko cargados por Airbyte (conector CoinGecko Coins 0.2.28)."
+    database: airbyte_curso
+    schema: main
+    loaded_at_field: _airbyte_extracted_at
+    tables:
+      - name: coingecko_market_chart
+        description: "Arrays JSON `prices`, `market_caps` y `total_volumes` con pares [timestamp_ms, valor] de los últimos 30 días."
+      - name: coingecko_history
+        description: "Snapshot diario de la moneda (market_data en JSON). El conector no conserva la fecha del día consultado."

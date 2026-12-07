@@ -1,0 +1,58 @@
+version: 2
+
+models:
+  - name: stg_tmdb__listas
+    description: "Une las listas popular, now_playing, trending y search de TMDb. Una fila por página de lista y carga de Airbyte; `resultados` conserva las películas como lista JSON."
+    columns:
+      - name: registro_id
+        description: "Identificador único del registro cargado por Airbyte (_airbyte_raw_id)."
+      - name: lista
+        description: "Lista de origen: popular, now_playing, trending o search."
+      - name: pagina
+        description: "Número de página de la respuesta de TMDb."
+      - name: resultados
+        description: "Array de películas en JSON (un elemento por película)."
+      - name: extraido_at
+        description: "Momento de extracción en Airbyte (UTC)."
+      - name: fecha_snapshot
+        description: "Día de la extracción; define la foto diaria del ranking."
+
+  - name: stg_tmdb__pelicula_detalle
+    description: "Detalle de la película configurada en el source de TMDb, renombrado y tipado."
+    columns:
+      - name: pelicula_id
+        description: "Id de la película en TMDb."
+      - name: titulo
+        description: "Título en el idioma configurado."
+      - name: fecha_estreno
+        description: "Fecha de estreno (NULL si TMDb no la informa)."
+      - name: presupuesto_usd
+        description: "Presupuesto en USD."
+      - name: recaudacion_usd
+        description: "Recaudación en USD."
+      - name: puntaje_promedio
+        description: "Puntaje promedio de los usuarios de TMDb (0 a 10)."
+
+  - name: stg_coingecko__market_chart
+    description: "Serie de mercado de CoinGecko de los últimos 30 días. Los arrays guardan pares [timestamp_ms, valor]."
+    columns:
+      - name: cripto_id
+        description: "Id de CoinGecko de la moneda (variable coingecko_coin_id)."
+      - name: precios
+        description: "Pares [timestamp_ms, precio_usd]."
+      - name: market_caps
+        description: "Pares [timestamp_ms, capitalización_usd]."
+      - name: volumenes
+        description: "Pares [timestamp_ms, volumen_usd]."
+      - name: extraido_at
+        description: "Momento de extracción en Airbyte (UTC)."
+
+  - name: stg_coingecko__history
+    description: "Snapshot diario de CoinGecko con precio, capitalización y volumen en USD. El conector no conserva el día consultado; solo la fecha de extracción."
+    columns:
+      - name: cripto_id
+        description: "Id de CoinGecko de la moneda."
+      - name: simbolo
+        description: "Símbolo de la moneda (p. ej. btc)."
+      - name: precio_usd
+        description: "Precio en USD."

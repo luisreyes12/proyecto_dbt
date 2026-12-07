@@ -1,0 +1,10 @@
+# El token NO se guarda aquí: se lee de la variable de entorno MOTHERDUCK_TOKEN.
+# PowerShell:  $env:MOTHERDUCK_TOKEN = "tu_token"
+proyecto_dbt:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "md:airbyte_curso?motherduck_token={{ env_var('MOTHERDUCK_TOKEN') }}"
+      schema: main
+      threads: 4

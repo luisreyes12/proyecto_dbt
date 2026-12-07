@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: obt_peliculas_ranking
+    description: "One Big Table de rankings diarios de películas de TMDb, con atributos de fecha, película y hasta tres géneros. Consumida por Metabase."
+    columns:
+      - name: fecha
+        description: "Día del ranking."
+      - name: dia_semana
+        description: "Día de la semana en español."
+      - name: lista
+        description: "Lista de origen: popular, now_playing, trending o search."
+      - name: posicion
+        description: "Posición de la película en la lista ese día."
+      - name: pelicula_id
+        description: "Id de la película en TMDb."
+      - name: titulo
+        description: "Título de la película."
+      - name: genero_1
+        description: "Género principal."
+      - name: genero_2
+        description: "Segundo género."
+      - name: genero_3
+        description: "Tercer género."
+      - name: cantidad_generos
+        description: "Cantidad total de géneros; permite detectar películas con más de tres."
+      - name: popularidad
+        description: "Índice de popularidad de TMDb."
+      - name: puntaje_promedio
+        description: "Puntaje promedio de los usuarios (0 a 10)."
+      - name: cantidad_votos
+        description: "Cantidad de votos en TMDb."
+
+  - name: obt_precio_cripto_horario
+    description: "One Big Table de precios horarios de criptomonedas (CoinGecko), con atributos de fecha y variación respecto de la hora anterior. Consumida por Metabase."
+    columns:
+      - name: momento
+        description: "Fecha y hora del dato (UTC)."
+      - name: fecha
+        description: "Día del dato (UTC)."
+      - name: hora
+        description: "Hora del día (0 a 23, UTC)."
+      - name: cripto_id
+        description: "Id de CoinGecko de la moneda."
+      - name: precio_usd
+        description: "Precio en USD."
+      - name: market_cap_usd
+        description: "Capitalización de mercado en USD."
+      - name: volumen_usd
+        description: "Volumen negociado en USD (24 h)."
+      - name: variacion_hora_pct
+        description: "Variación porcentual del precio respecto del dato anterior."

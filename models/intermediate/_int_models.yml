@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: int_tmdb__ranking_peliculas
+    description: "Desanida las listas de TMDb: una fila por película en una lista por día. Conserva solo la última carga del día y descarta series y personas de trending."
+    columns:
+      - name: fecha_snapshot
+        description: "Día del ranking."
+      - name: lista
+        description: "Lista de origen."
+      - name: posicion
+        description: "Posición de la película dentro de la lista ese día (1 = primera)."
+      - name: pelicula_id
+        description: "Id de la película en TMDb."
+      - name: popularidad
+        description: "Índice de popularidad de TMDb."
+      - name: genero_ids
+        description: "Lista de ids de género de TMDb."
+
+  - name: int_tmdb__peliculas_generos
+    description: "Relación película ↔ género con el nombre del género (seed tmdb_generos). Equivale a la tabla puente del modelo estrella."
+    columns:
+      - name: pelicula_id
+        description: "Id de la película en TMDb."
+      - name: orden
+        description: "Posición del género en genre_ids (1 = principal)."
+      - name: genero_id
+        description: "Id del género en TMDb."
+      - name: nombre_genero
+        description: "Nombre del género en español."
+
+  - name: int_coingecko__precios_horarios
+    description: "Precio, capitalización y volumen por momento, alineando por posición los arrays de market_chart. Deduplica por moneda y momento."
+    columns:
+      - name: cripto_id
+        description: "Id de CoinGecko de la moneda."
+      - name: momento
+        description: "Fecha y hora del dato (UTC)."
+      - name: precio_usd
+        description: "Precio en USD."

@@ -1,0 +1,42 @@
+name: 'proyecto_dbt'
+version: '1.0.0'
+config-version: 2
+
+profile: 'proyecto_dbt'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+vars:
+  # Moneda configurada en el source de CoinGecko de Airbyte (market_chart no trae el id)
+  coingecko_coin_id: 'bitcoin'
+  coingecko_coin_symbol: 'btc'
+  coingecko_coin_name: 'Bitcoin'
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  proyecto_dbt:
+    staging:
+      +materialized: view
+      +schema: staging
+    intermediate:
+      +materialized: view
+      +schema: intermediate
+    marts:
+      +materialized: table
+      +schema: marts
+
+seeds:
+  proyecto_dbt:
+    +schema: seeds
+    tmdb_generos:
+      +column_types:
+        genero_id: bigint
+        nombre_genero: varchar
