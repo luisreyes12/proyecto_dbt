@@ -40,6 +40,22 @@ dbt docs serve       # abre el catálogo y el DAG en el navegador
 
 `profiles.yml` está en la raíz del proyecto y lee el token desde la variable de entorno `MOTHERDUCK_TOKEN`.
 
+## Calidad de datos (Tarea 6)
+
+Paquete: `metaplane/dbt_expectations` 0.10.10 (`packages.yml`, instalar con `dbt deps`).
+
+| Tipo | Cantidad | Ejemplos |
+| --- | --- | --- |
+| Generic nativos | 25 | `unique` y `not_null` en claves, `accepted_values` en `lista` y `dia_semana`, `relationships` de géneros contra el seed (severity: warn) |
+| dbt_expectations | 11 | rangos (`puntaje_promedio` 0–10, `hora` 0–23, `precio_usd` > 0), regex ISO 639-1 en `idioma_original`, unicidad compuesta, volumen mínimo de filas |
+| Singular de negocio | 2 | `assert_ranking_posiciones_sin_huecos`, `assert_precio_cripto_sin_saltos_extremos` |
+
+```powershell
+dbt deps
+dbt build                               # modelos + tests en orden del DAG
+dbt test --select test_type:singular    # solo los tests de negocio
+```
+
 ## Notas de diseño
 
 - Las listas de TMDb se cargan en Airbyte con **Full Refresh | Append**: cada día queda una foto del ranking. Si hay varios syncs en un mismo día, se usa el último.

@@ -3,6 +3,10 @@ version: 2
 models:
   - name: int_tmdb__ranking_peliculas
     description: "Desanida las listas de TMDb: una fila por película en una lista por día. Conserva solo la última carga del día y descarta series y personas de trending."
+    data_tests:
+      - dbt_expectations.expect_compound_columns_to_be_unique:
+          arguments:
+            column_list: ["fecha_snapshot", "lista", "posicion"]
     columns:
       - name: fecha_snapshot
         description: "Día del ranking."
@@ -12,6 +16,8 @@ models:
         description: "Posición de la película dentro de la lista ese día (1 = primera)."
       - name: pelicula_id
         description: "Id de la película en TMDb."
+        data_tests:
+          - not_null
       - name: popularidad
         description: "Índice de popularidad de TMDb."
       - name: genero_ids
@@ -19,22 +25,42 @@ models:
 
   - name: int_tmdb__peliculas_generos
     description: "Relación película ↔ género con el nombre del género (seed tmdb_generos). Equivale a la tabla puente del modelo estrella."
+    data_tests:
+      - dbt_expectations.expect_compound_columns_to_be_unique:
+          arguments:
+            column_list: ["pelicula_id", "orden"]
     columns:
       - name: pelicula_id
         description: "Id de la película en TMDb."
+        data_tests:
+          - not_null
       - name: orden
         description: "Posición del género en genre_ids (1 = principal)."
       - name: genero_id
         description: "Id del género en TMDb."
+        data_tests:
+          # Si TMDb agrega un género nuevo, avisa sin frenar el pipeline: hay que sumarlo al seed.
+          - relationships:
+              arguments:
+                to: ref('tmdb_generos')
+                field: genero_id
+              config:
+                severity: warn
       - name: nombre_genero
         description: "Nombre del género en español."
 
   - name: int_coingecko__precios_horarios
     description: "Precio, capitalización y volumen por momento, alineando por posición los arrays de market_chart. Deduplica por moneda y momento."
+    data_tests:
+      - dbt_expectations.expect_compound_columns_to_be_unique:
+          arguments:
+            column_list: ["cripto_id", "momento"]
     columns:
       - name: cripto_id
         description: "Id de CoinGecko de la moneda."
       - name: momento
         description: "Fecha y hora del dato (UTC)."
+        data_tests:
+          - not_null
       - name: precio_usd
         description: "Precio en USD."

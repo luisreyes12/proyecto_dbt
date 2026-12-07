@@ -6,14 +6,24 @@ models:
     columns:
       - name: registro_id
         description: "Identificador único del registro cargado por Airbyte (_airbyte_raw_id)."
+        data_tests:
+          - unique
+          - not_null
       - name: lista
         description: "Lista de origen: popular, now_playing, trending o search."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['popular', 'now_playing', 'trending', 'search']
       - name: pagina
         description: "Número de página de la respuesta de TMDb."
       - name: resultados
         description: "Array de películas en JSON (un elemento por película)."
       - name: extraido_at
         description: "Momento de extracción en Airbyte (UTC)."
+        data_tests:
+          - not_null
       - name: fecha_snapshot
         description: "Día de la extracción; define la foto diaria del ranking."
 
@@ -22,6 +32,9 @@ models:
     columns:
       - name: pelicula_id
         description: "Id de la película en TMDb."
+        data_tests:
+          - unique
+          - not_null
       - name: titulo
         description: "Título en el idioma configurado."
       - name: fecha_estreno
@@ -52,6 +65,8 @@ models:
     columns:
       - name: cripto_id
         description: "Id de CoinGecko de la moneda."
+        data_tests:
+          - not_null
       - name: simbolo
         description: "Símbolo de la moneda (p. ej. btc)."
       - name: precio_usd

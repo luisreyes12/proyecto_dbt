@@ -3,19 +3,49 @@ version: 2
 models:
   - name: obt_peliculas_ranking
     description: "One Big Table de rankings diarios de películas de TMDb, con atributos de fecha, película y hasta tres géneros. Consumida por Metabase."
+    data_tests:
+      - dbt_expectations.expect_table_row_count_to_be_between:
+          arguments:
+            min_value: 1
     columns:
       - name: fecha
         description: "Día del ranking."
+        data_tests:
+          - not_null
       - name: dia_semana
         description: "Día de la semana en español."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo']
       - name: lista
         description: "Lista de origen: popular, now_playing, trending o search."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['popular', 'now_playing', 'trending', 'search']
       - name: posicion
         description: "Posición de la película en la lista ese día."
+        data_tests:
+          - not_null
+          - dbt_expectations.expect_column_values_to_be_between:
+              arguments:
+                min_value: 1
       - name: pelicula_id
         description: "Id de la película en TMDb."
+        data_tests:
+          - not_null
       - name: titulo
         description: "Título de la película."
+        data_tests:
+          - not_null
+      - name: idioma_original
+        description: "Código ISO 639-1 del idioma original (dos letras)."
+        data_tests:
+          - dbt_expectations.expect_column_values_to_match_regex:
+              arguments:
+                regex: "^[a-z]{2}$"
       - name: genero_1
         description: "Género principal."
       - name: genero_2
@@ -26,24 +56,53 @@ models:
         description: "Cantidad total de géneros; permite detectar películas con más de tres."
       - name: popularidad
         description: "Índice de popularidad de TMDb."
+        data_tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              arguments:
+                min_value: 0
       - name: puntaje_promedio
         description: "Puntaje promedio de los usuarios (0 a 10)."
+        data_tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              arguments:
+                min_value: 0
+                max_value: 10
       - name: cantidad_votos
         description: "Cantidad de votos en TMDb."
 
   - name: obt_precio_cripto_horario
     description: "One Big Table de precios horarios de criptomonedas (CoinGecko), con atributos de fecha y variación respecto de la hora anterior. Consumida por Metabase."
+    data_tests:
+      # market_chart trae 30 días: al menos un día completo de datos horarios.
+      - dbt_expectations.expect_table_row_count_to_be_between:
+          arguments:
+            min_value: 24
     columns:
       - name: momento
         description: "Fecha y hora del dato (UTC)."
+        data_tests:
+          - not_null
       - name: fecha
         description: "Día del dato (UTC)."
       - name: hora
         description: "Hora del día (0 a 23, UTC)."
+        data_tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              arguments:
+                min_value: 0
+                max_value: 23
       - name: cripto_id
         description: "Id de CoinGecko de la moneda."
+        data_tests:
+          - not_null
       - name: precio_usd
         description: "Precio en USD."
+        data_tests:
+          - not_null
+          - dbt_expectations.expect_column_values_to_be_between:
+              arguments:
+                min_value: 0
+                strictly: true
       - name: market_cap_usd
         description: "Capitalización de mercado en USD."
       - name: volumen_usd
